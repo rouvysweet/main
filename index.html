@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مائدة دمنهور | منصة حجز الأكل البيتي والحلويات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c84b11;
+      --primary-dark: #9e370a;
+      --secondary: #1e4d3b;
+      --bg: #fdf8f2;
+      --card: #ffffff;
+      --text: #2a1d17;
+      --muted: #6e5c54;
+      --border: #eadfd5;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(42, 29, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 16px 32px;
+      text-align: center;
+      position: relative;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-bar {
+      max-width: 1100px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .partner-btn-top {
+      background: #fff;
+      color: var(--secondary);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .partner-btn-top:hover {
+      background: #f5ece4;
+    }
+
+    .cart-btn-top {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .cart-btn-top:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: -20px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Controls */
+    .controls-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-input, .kitchen-select {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-input:focus, .kitchen-select:focus {
+      border-color: var(--primary);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: #f5ece4;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, #f8ebe0, #efe0d3);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-emoji {
+      font-size: 2.3rem;
+    }
+
+    .kitchen-badge {
+      background: #fff;
+      color: var(--secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #d5e3dc;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .card-cat {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Partner Banner */
+    .partner-banner {
+      margin-top: 36px;
+      background: linear-gradient(135deg, var(--secondary), #163a2c);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .partner-banner h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .partner-banner p {
+      max-width: 600px;
+      margin: 0 auto 18px;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .partner-cta-btn {
+      background: #fff;
+      color: var(--secondary);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .partner-cta-btn:hover {
+      background: #f5ece4;
+      transform: translateY(-2px);
+    }
+
+    /* Floating Cart Bar */
+    .floating-cart {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(30, 77, 59, 0.35);
+      display: none;
+      align-items: center;
+      gap: 18px;
+      z-index: 90;
+      cursor: pointer;
+      font-weight: 700;
+      width: max-content;
+      max-width: 92vw;
+    }
+
+    /* Drawer / Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      background: var(--secondary);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header.partner-header {
+      background: var(--primary-dark);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f5ece4;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: #fdf6ee;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .summary-total {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: #1ea952;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      background: #178c43;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-bar">
+      <div class="brand-name">🍲 مائدة دمنهور</div>
+      <div class="header-actions">
+        <button class="partner-btn-top" onclick="openPartnerModal()">
+          🤝 انضم كمطبخ شريك
+        </button>
+        <button class="cart-btn-top" onclick="openCart()">
+          🛒 السلة (<span id="topCartCount">0</span>)
+        </button>
+      </div>
+    </div>
+    <h1>كل أكل بيتي وحلويات دمنهور في طلب واحد</h1>
+    <p>اطلب من أشهر صفحات ومطابخ دمنهور في فاتورة واحدة وتوصيل موحد لباب بيتك.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن محشي، فطير، كنافة، تورتة..." oninput="renderItems()">
+        <select id="kitchenSelect" class="kitchen-select" onchange="renderItems()">
+          <option value="الكل">كل المطابخ والصفحات</option>
+        </select>
+      </div>
+      <div class="cats" id="catContainer"></div>
+    </section>
+
+    <section class="grid" id="itemsGrid"></section>
+
+    <section class="partner-banner">
+      <h2>هل لديك صفحة أكل بيتي أو حلويات في دمنهور؟</h2>
+      <p>انضم الآن إلى «مائدة دمنهور» كمطبخ شريك، ودعنا نصل بمنتجاتك إلى عملاء أكثر مع تنظيم الطلبات والتوصيل الموحد.</p>
+      <button class="partner-cta-btn" onclick="openPartnerModal()">🤝 سجل مطبخك الآن عبر واتساب</button>
+    </section>
+  </main>
+
+  <div class="floating-cart" id="floatingCart" onclick="openCart()">
+    <span>🛒 عرض الطلب (<span id="floatCount">0</span> أصناف)</span>
+    <span id="floatTotal">0 ج.م</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-overlay" id="cartModal" onclick="if(event.target===this) closeCart()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سلة طلبات مائدة دمنهور</h3>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList"></div>
+
+        <div id="checkoutSection" style="display:none;">
+          <div class="summary-box">
+            <div class="summary-row"><span>إجمالي الأصناف:</span><span id="subTotalText">0 ج.م</span></div>
+            <div class="summary-row"><span>توصيل موحد داخل دمنهور:</span><span id="deliveryText">25 ج.م</span></div>
+            <div class="summary-row summary-total"><span>الإجمالي النهائي:</span><span id="grandTotalText">0 ج.م</span></div>
+          </div>
+
+          <div class="form-group">
+            <label>الاسم بالكامل *</label>
+            <input type="text" id="custName" placeholder="مثال: أحمد محمد">
+          </div>
+
+          <div class="form-group">
+            <label>رقم الموبايل *</label>
+            <input type="tel" id="custPhone" placeholder="مثال: 010xxxxxxxx">
+          </div>
+
+          <div class="form-group">
+            <label>المنطقة في دمنهور *</label>
+            <select id="custArea">
+              <option value="وسط البلد / شارع عبد السلام الشاذلي">وسط البلد / شارع عبد السلام الشاذلي</option>
+              <option value="أبو الريش">أبو الريش</option>
+              <option value="شبرا دمنهور">شبرا دمنهور</option>
+              <option value="الساعة / الجمهورية">الساعة / الجمهورية</option>
+              <option value="منطقة الأبعادية">منطقة الأبعادية</option>
+              <option value="المدينة الجامعية / الروضة">المدينة الجامعية / الروضة</option>
+              <option value="منطقة أخرى داخل دمنهور">منطقة أخرى داخل دمنهور</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>العنوان التفصيلي</label>
+            <input type="text" id="custAddress" placeholder="الشارع، رقم العمارة، الدور">
+          </div>
+
+          <div class="form-group">
+            <label>موعد التوصيل المفضل</label>
+            <select id="custTime">
+              <option value="فترة الغداء (2 ظهراً - 4 عصراً)">فترة الغداء (2 ظهراً - 4 عصراً)</option>
+              <option value="فترة المساء (7 مساءً - 10 مساءً)">فترة المساء (7 مساءً - 10 مساءً)</option>
+              <option value="طلب مسبق لغدٍ">طلب مسبق لغدٍ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>ملاحظات إضافية (اختياري)</label>
+            <textarea id="custNotes" rows="2" placeholder="بدون شطة، تغليف هدية، إلخ..."></textarea>
+          </div>
+
+          <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">
+            💬 إرسال الطلب الآن عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partner Registration Modal -->
+  <div class="modal-overlay" id="partnerModal" onclick="if(event.target===this) closePartnerModal()">
+    <div class="modal">
+      <div class="modal-header partner-header">
+        <h3>🤝 انضم كمطبخ شريك</h3>
+        <button class="close-btn" onclick="closePartnerModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+          املأ بيانات صفحتك أو مطبخك وسيتواصل معك فريق «مائدة دمنهور» فوراً عبر واتساب للاتفاق على الأصناف والعمولة.
+        </p>
+
+        <div class="form-group">
+          <label>اسم الصفحة أو المطبخ *</label>
+          <input type="text" id="pKitchenName" placeholder="مثال: مطبخ أم عمر">
+        </div>
+
+        <div class="form-group">
+          <label>اسم المسؤول *</label>
+          <input type="text" id="pOwnerName" placeholder="الاسم بالكامل">
+        </div>
+
+        <div class="form-group">
+          <label>رقم الموبايل / الواتساب *</label>
+          <input type="tel" id="pPhone" placeholder="مثال: 010xxxxxxxx">
+        </div>
+
+        <div class="form-group">
+          <label>نوع المنتجات الأساسية *</label>
+          <select id="pSpecialty">
+            <option value="أكل بيتي ووجبات">أكل بيتي ووجبات</option>
+            <option value="حلويات شرقية">حلويات شرقية</option>
+            <option value="تورت ومناسبات">تورت ومناسبات</option>
+            <option value="فطائر ومعجنات">فطائر ومعجنات</option>
+            <option value="تشكيلة متنوعة">تشكيلة متنوعة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>رابط صفحة فيسبوك (اختياري)</label>
+          <input type="url" id="pPageLink" placeholder="https://facebook.com/...">
+        </div>
+
+        <div class="form-group">
+          <label>المنطقة داخل دمنهور</label>
+          <input type="text" id="pArea" placeholder="مثال: شبرا، أبو الريش، وسط البلد...">
+        </div>
+
+        <div class="form-group">
+          <label>أبرز الأصناف التي تقدمها</label>
+          <textarea id="pMenu" rows="2" placeholder="اكتب أهم 3 إلى 5 أصناف وأسعارها التقريبية..."></textarea>
+        </div>
+
+        <button class="whatsapp-btn" onclick="sendPartnerWhatsApp()">
+          💬 إرسال طلب الانضمام عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201064505607";
+    const DELIVERY_FEE = 25;
+
+    const ITEMS = [
+      { id: 1, title: "صينية محشي مشكل باللحمة", category: "أكل بيتي", kitchen: "مطبخ أم يوسف", price: 320, emoji: "🍲", desc: "ورق عنب وكرنب وباذنجان مع موزة أو لحمة بلدي تكفي 3-4 أفراد." },
+      { id: 2, title: "صينية مكرونة بشاميل فرن", category: "أكل بيتي", kitchen: "مطبخ أم يوسف", price: 210, emoji: "🥘", desc: "مكرونة بشاميل كريمي باللحمة المفرومة البلدي وجبنة موتزاريلا." },
+      { id: 3, title: "فراخ مشوية على الفحم + أرز بسمتي", category: "أكل بيتي", kitchen: "سفرة البحيرة", price: 280, emoji: "🍗", desc: "فرخة كاملة متبلة بتتبيلة بيتي مع أرز بسمتي وسلطة طحينة." },
+      { id: 4, title: "فطيرة مشلتتة فلاحي بالسمنة البلدي", category: "فطائر ومعجنات", kitchen: "فطاطري دمنهور البيتي", price: 140, emoji: "🥧", desc: "فطيرة كبيرة مورقة بالسمنة البلدي الفلاحي تقدم ساخنة." },
+      { id: 5, title: "فطيرة شرقي لحمة مفرومة وجبنة", category: "فطائر ومعجنات", kitchen: "فطاطري دمنهور البيتي", price: 165, emoji: "🍕", desc: "حشوة غنية باللحمة المفرومة والفلفل والزيتون والجبن." },
+      { id: 6, title: "كنافة بالقشطة البلدية (كيلو)", category: "حلويات شرقية", kitchen: "حلويات الدوار", price: 190, emoji: "🍯", desc: "كنافة ذهبية مقرمشة محشوة قشطة طازجة وعسل نحل خفيف." },
+      { id: 7, title: "بسبوسة مكسرات بالسمنة البلدي (كيلو)", category: "حلويات شرقية", kitchen: "حلويات الدوار", price: 175, emoji: "🥮", desc: "بسبوسة مرملة باللوز والبندق وسمنة بلدي طبيعية." },
+      { id: 8, title: "تورتة مناسبات فانيليا وفواكه", category: "تورت ومناسبات", kitchen: "كيك آند سويت دمنهور", price: 350, emoji: "🎂", desc: "مقاس 24 تكفي 8-10 أفراد، حجز مسبق قبلها بـ 24 ساعة." },
+      { id: 9, title: "بوكس ديسيرت عائلي (6 قطع)", category: "تورت ومناسبات", kitchen: "كيك آند سويت دمنهور", price: 240, emoji: "🧁", desc: "تشكيلة طواجن نوتيلا، لوتس، وفستق طازجة يومياً." }
+    ];
+
+    const CATEGORIES = ["الكل", "أكل بيتي", "حلويات شرقية", "تورت ومناسبات", "فطائر ومعجنات"];
+    let selectedCategory = "الكل";
+    let cart = [];
+
+    function init() {
+      const kitchens = [...new Set(ITEMS.map(i => i.kitchen))];
+      const kSelect = document.getElementById("kitchenSelect");
+      kitchens.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = k;
+        kSelect.appendChild(opt);
+      });
+
+      const catBox = document.getElementById("catContainer");
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === selectedCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          selectedCategory = cat;
+          document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderItems();
+        };
+        catBox.appendChild(btn);
+      });
+
+      renderItems();
+    }
+
+    function renderItems() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const k = document.getElementById("kitchenSelect").value;
+      const grid = document.getElementById("itemsGrid");
+
+      const filtered = ITEMS.filter(item => {
+        const matchCat = selectedCategory === "الكل" || item.category === selectedCategory;
+        const matchKitchen = k === "الكل" || item.kitchen === k;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.kitchen.toLowerCase().includes(q);
+        return matchCat && matchKitchen && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-msg" style="grid-column:1/-1;">لا توجد أصناف مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-top">
+            <span class="card-emoji">${item.emoji}</span>
+            <span class="kitchen-badge">${item.kitchen}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${item.category}</div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-footer">
+              <span class="price">${item.price} ج.م</span>
+              <button class="add-btn" onclick="addToCart(${item.id})">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        const item = ITEMS.find(i => i.id === id);
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, c) => sum + c.qty, 0);
+      const subTotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+
+      document.getElementById("topCartCount").textContent = count;
+      document.getElementById("floatCount").textContent = count;
+      document.getElementById("floatTotal").textContent = (subTotal + (count ? DELIVERY_FEE : 0)) + " ج.م";
+
+      const floating = document.getElementById("floatingCart");
+      floating.style.display = count > 0 ? "flex" : "none";
+
+      const list = document.getElementById("cartItemsList");
+      const checkout = document.getElementById("checkoutSection");
+
+      if (!count) {
+        list.innerHTML = `<div class="empty-msg">سلة الطلبات فارغة حالياً. أضف الأصناف التي ترغب بها من الصفحة الرئيسية.</div>`;
+        checkout.style.display = "none";
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-sub">${item.kitchen} • ${item.price} ج.م</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("subTotalText").textContent = subTotal + " ج.م";
+      document.getElementById("deliveryText").textContent = DELIVERY_FEE + " ج.م";
+      document.getElementById("grandTotalText").textContent = (subTotal + DELIVERY_FEE) + " ج.م";
+      checkout.style.display = "block";
+    }
+
+    function openCart() {
+      document.getElementById("cartModal").classList.add("open");
+      updateCartUI();
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function openPartnerModal() {
+      document.getElementById("partnerModal").classList.add("open");
+    }
+
+    function closePartnerModal() {
+      document.getElementById("partnerModal").classList.remove("open");
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const area = document.getElementById("custArea").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const time = document.getElementById("custTime").value;
+      const notes = document.getElementById("custNotes").value.trim();
+
+      if (!name || !phone) {
+        alert("من فضلك أدخل الاسم ورقم الموبايل أولاً لإتمام الطلب.");
+        return;
+      }
+
+      const subTotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const grandTotal = subTotal + DELIVERY_FEE;
+
+      let msg = `*طلب جديد - مائدة دمنهور*\n`;
+      msg += `------------------\n`;
+      cart.forEach((item, i) => {
+        msg += `${i + 1}. ${item.title} (${item.kitchen})\n   الكمية: ${item.qty} × ${item.price} = ${item.qty * item.price} ج.م\n`;
+      });
+      msg += `------------------\n`;
+      msg += `إجمالي الأصناف: ${subTotal} ج.م\n`;
+      msg += `التوصيل داخل دمنهور: ${DELIVERY_FEE} ج.م\n`;
+      msg += `*الإجمالي النهائي: ${grandTotal} ج.م*\n\n`;
+      msg += `*بيانات العميل:*\n`;
+      msg += `الاسم: ${name}\n`;
+      msg += `الموبايل: ${phone}\n`;
+      msg += `المنطقة: ${area}\n`;
+      if (address) msg += `العنوان: ${address}\n`;
+      msg += `الموعد: ${time}\n`;
+      if (notes) msg += `ملاحظات: ${notes}\n`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sendPartnerWhatsApp() {
+      const kitchenName = document.getElementById("pKitchenName").value.trim();
+      const ownerName = document.getElementById("pOwnerName").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const specialty = document.getElementById("pSpecialty").value;
+      const pageLink = document.getElementById("pPageLink").value.trim();
+      const area = document.getElementById("pArea").value.trim();
+      const menu = document.getElementById("pMenu").value.trim();
+
+      if (!kitchenName || !ownerName || !phone) {
+        alert("من فضلك أدخل اسم المطبخ/الصفحة، اسم المسؤول، ورقم الموبايل.");
+        return;
+      }
+
+      let msg = `*طلب انضمام مطبخ شريك - مائدة دمنهور*\n`;
+      msg += `------------------\n`;
+      msg += `اسم المطبخ/الصفحة: ${kitchenName}\n`;
+      msg += `اسم المسؤول: ${ownerName}\n`;
+      msg += `رقم التواصل: ${phone}\n`;
+      msg += `التخصص: ${specialty}\n`;
+      if (area) msg += `المنطقة في دمنهور: ${area}\n`;
+      if (pageLink) msg += `رابط الصفحة: ${pageLink}\n`;
+      if (menu) msg += `أبرز الأصناف والأسعار:\n${menu}\n`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    init();
+  </script>
+</body>
+</html>
